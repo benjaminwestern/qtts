@@ -1,0 +1,42 @@
+{
+  "agent": {
+    "mode": "design",
+    "model": "voice-design-1.7b",
+    "description": "Concise, warm agent voice for status updates and short replies",
+    "instruct": "A concise, warm agent voice. Clear, friendly, and direct, with natural pacing and no theatrical delivery. Ideal for short status updates, confirmations, and spoken replies during coding sessions."
+  },
+  "warm-narrator": {
+    "mode": "design",
+    "model": "voice-design-1.7b",
+    "description": "Warm, calm documentation narrator",
+    "instruct": "A warm, calm, highly articulate narrator. Clear and steady, with gentle emphasis on technical concepts. Patient, trustworthy, and easy to listen to for long documentation sessions."
+  },
+  "technical-guide": {
+    "mode": "design",
+    "model": "voice-design-1.7b",
+    "description": "Precise but approachable technical explainer",
+    "instruct": "A precise, approachable technical explainer with clean diction and measured pacing. Confident but not theatrical. Ideal for reading API docs, architecture notes, and engineering guides aloud."
+  },
+  "calm-synthetic": {
+    "mode": "design",
+    "model": "voice-design-1.7b",
+    "description": "Calm, precise, lightly synthetic AI voice",
+    "instruct": "A calm, precise voice with a subtle synthetic quality. Soft and measured, with a hint of warmth beneath the digital precision. Clear, focused, and easy to understand."
+  },
+  "my-voice": {
+    "mode": "clone",
+    "model": "base-0.6b",
+    "description": "Voice clone from a local WAV and transcript. Edit ref_audio/ref_text_file before use.",
+    "ref_audio": "voices/my-voice.wav",
+    "ref_text_file": "voices/reference.txt"
+  },
+  "aiden": { "mode": "custom", "model": "custom-1.7b", "speaker": "aiden", "description": "Qwen3 preset speaker" },
+  "vivian": { "mode": "custom", "model": "custom-1.7b", "speaker": "vivian", "description": "Qwen3 preset speaker" },
+  "serena": { "mode": "custom", "model": "custom-1.7b", "speaker": "serena", "description": "Qwen3 preset speaker" },
+  "ryan": { "mode": "custom", "model": "custom-1.7b", "speaker": "ryan", "description": "Qwen3 preset speaker" },
+  "uncle_fu": { "mode": "custom", "model": "custom-1.7b", "speaker": "uncle_fu", "description": "Qwen3 preset speaker" },
+  "ono_anna": { "mode": "custom", "model": "custom-1.7b", "speaker": "ono_anna", "description": "Qwen3 preset speaker" },
+  "sohee": { "mode": "custom", "model": "custom-1.7b", "speaker": "sohee", "description": "Qwen3 preset speaker" },
+  "eric": { "mode": "custom", "model": "custom-1.7b", "speaker": "eric", "description": "Qwen3 preset speaker" },
+  "dylan": { "mode": "custom", "model": "custom-1.7b", "speaker": "dylan", "description": "Qwen3 preset speaker" }
+}

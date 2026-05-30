@@ -1,0 +1,78 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+
+[tasks.setup]
+description = "Install dependencies for this machine"
+run = "python scripts/setup.py"
+
+[tasks.setup-macos]
+description = "Force macOS MLX setup"
+run = "python scripts/setup.py --target macos"
+
+[tasks.setup-windows-nvidia]
+description = "Force Windows NVIDIA/CUDA setup"
+run = "python scripts/setup.py --target windows-nvidia"
+
+[tasks.setup-windows-directml]
+description = "Force Windows DirectML setup for Intel/AMD/non-CUDA GPUs"
+run = "python scripts/setup.py --target windows-directml"
+
+[tasks.setup-windows-openvino]
+description = "Force Windows/OpenVINO setup"
+run = "python scripts/setup.py --target windows-openvino"
+
+[tasks.setup-cpu]
+description = "Force ONNX CPU fallback setup for experiments"
+run = "python scripts/setup.py --target cpu"
+
+[tasks.smoke]
+description = "Generate a short WAV using the auto-selected TTS backend"
+run = "uv run qtts say \"Hello from Qwen3 Live TTS.\" --voice aiden --no-play --save qtts-smoke.wav"
+
+[tasks.menu]
+description = "Open the interactive TTS menu"
+run = "uv run qtts --interactive"
+
+[tasks.voices]
+description = "List available voice profiles"
+run = "uv run qtts --list-voices"
+
+[tasks.seed]
+description = "Write bundled voice profiles to ~/.config/qtts/voices/default.json"
+run = "uv run qtts seed default"
+
+[tasks.tuning]
+description = "Show auto-selected backend tuning defaults"
+run = "uv run qtts --show-tuning"
+
+[tasks.package]
+description = "Build a platform-local qtts CLI bundle with PyInstaller"
+run = "uv run --with pyinstaller python scripts/package.py"
+
+[tasks.install-cli]
+description = "Copy dist/qtts to a user install location and put qtts on PATH"
+run = "python scripts/install_cli.py"
+
+[tasks.stt]
+description = "Record microphone until Enter/Ctrl-C and print transcript to stdout"
+run = "uv run qtts listen"
+
+[tasks.stt-clipboard]
+description = "Record microphone until Enter/Ctrl-C and copy transcript to clipboard"
+run = "uv run qtts listen --clipboard"
+
+[tasks.lint]
+description = "Run ruff lint checks"
+run = "uv run --group dev ruff check scripts src"
+
+[tasks.format]
+description = "Format source"
+run = "uv run --group dev ruff format scripts src"
+
+[tasks.check]
+description = "Run static checks"
+depends = ["lint"]
